@@ -1,35 +1,12 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
+import AntDesign from '@expo/vector-icons/AntDesign';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { Tabs } from "expo-router";
+export default function TabLayout(){
+    return(
+        <Tabs screenOptions={{tabBarActiveTintColor: '#f2009d', headerStyle: {backgroundColor: 'rgb(20, 230, 13)'}, headerShadowVisible: false, headerTintColor: '#9070db', tabBarStyle: { backgroundColor: 'rgb(20, 230, 13)'}}}>
+            <Tabs.Screen name="index" options = {{title: 'Home', tabBarIcon: ({ color, focused})=> (<AntDesign name={focused ? 'reddit' : 'rest'} color={color}size={24}/>),}}/>
+            <Tabs.Screen name="about" options = {{title: 'About', tabBarIcon: ({color, focused})=> (<Ionicons name={focused ? 'information-circle' : 'information-circle-outline' } color={color} size={24}/>),}}/>
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
-  return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
-        }}
-      />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
-        }}
-      />
-    </Tabs>
-  );
+        </Tabs>
+    );
 }
