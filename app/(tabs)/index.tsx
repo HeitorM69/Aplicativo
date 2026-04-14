@@ -1,32 +1,84 @@
 import { Link } from "expo-router";
 import { StyleSheet, Text, View } from "react-native";
 
-
 export default function Index() {
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>Prime fofo</Text>
-      <Link href="/" style={styles.button}>
-       GO to about
-      </Link>
+      
+      {/* Cabeçalho do App */}
+      <View style={styles.header}>
+        <Text style={styles.title}>Prime Fofo 🎬</Text>
+        <Text style={styles.subtitle}>O seu hub de entretenimento e organização</Text>
+      </View>
+
+      {/* Menu de Navegação */}
+      <View style={styles.menu}>
+        {/* Link para a Galeria que criamos */}
+        <Link href="/gallery" style={styles.linkButton}>
+          🍿 Explorar Catálogo Prime
+        </Link>
+
+        {/* Link para o seu To-Do List (ajuste o href se o nome do seu arquivo for diferente) */}
+        <Link href="/toDoList" style={styles.linkButton}>
+          ✅ Lista de Tarefas
+        </Link>
+
+        {/* Link para a página Sobre */}
+        <Link href="/about" style={styles.linkButtonSecondary}>
+          ℹ️ Sobre o App
+        </Link>
+      </View>
+
     </View>
   );  
 }
 
 const styles = StyleSheet.create({
-    container:{
-      flex:1,
-      backgroundColor: '#25292e',
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    text:{
-      color: 'white'
-    },
-
-    button: {
-      fontSize: 20,
-      textDecorationLine: 'underline',
-      color: '#fff',
-    },
+  container: {
+    flex: 1,
+    backgroundColor: '#25292e', // Mantendo o tema escuro do projeto
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 20,
+  },
+  header: {
+    alignItems: 'center',
+    marginBottom: 50, // Dá um respiro legal entre o título e os botões
+  },
+  title: {
+    fontSize: 38,
+    fontWeight: 'bold',
+    color: '#00a8e1', // Azul clássico do Amazon Prime para dar a temática
+    marginBottom: 10,
+  },
+  subtitle: {
+    fontSize: 16,
+    color: '#cccccc',
+    textAlign: 'center',
+  },
+  menu: {
+    width: '100%',
+    gap: 15, // Espaçamento automático entre os botões
+  },
+  linkButton: {
+    backgroundColor: '#00a8e1', // Fundo azul
+    color: '#ffffff', // Texto branco
+    fontSize: 18,
+    fontWeight: 'bold',
+    textAlign: 'center',
+    paddingVertical: 15,
+    borderRadius: 10,
+    overflow: 'hidden', // Necessário no iOS para que o borderRadius funcione no <Link>
+    elevation: 3, // Sombra no Android
+  },
+  linkButtonSecondary: {
+    backgroundColor: '#333333', // Fundo cinza para dar menos destaque que os botões principais
+    color: '#ffffff',
+    fontSize: 18,
+    fontWeight: 'bold',
+    textAlign: 'center',
+    paddingVertical: 15,
+    borderRadius: 10,
+    overflow: 'hidden',
+  }
 });
