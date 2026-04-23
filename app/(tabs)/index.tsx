@@ -1,9 +1,15 @@
+import ImageViewer from "@/components/ImageViewer";
 import { Link } from "expo-router";
 import { StyleSheet, Text, View } from "react-native";
+
+const PlaceholderImage = require("../assets/placeholder.png"); // Certifique-se de ter uma imagem de placeholder em assets
 
 export default function Index() {
   return (
     <View style={styles.container}>
+      <View style = {styles.imageContainer}>
+        <ImageViewer imgSource={PlaceholderImage} />
+      </View>
       
       {/* Cabeçalho do App */}
       <View style={styles.header}>
@@ -40,6 +46,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     padding: 20,
+  },
+  imageContainer: {
+    flex: 1,
+  },
+  image: {
+    width: 320,
+    height: 440,
+    borderRadius: 20,
   },
   header: {
     alignItems: 'center',
