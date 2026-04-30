@@ -1,10 +1,30 @@
+import Button from "@/components/Button";
 import ImageViewer from "@/components/ImageViewer";
 import { Link } from "expo-router";
 import { StyleSheet, Text, View } from "react-native";
+import * as ImagePicker from 
 
-const PlaceholderImage = require("../assets/placeholder.png"); // Certifique-se de ter uma imagem de placeholder em assets
+
+const PlaceholderImage = require("@/assets/placeholder.png"); // Certifique-se de ter uma imagem de placeholder em assets
+export default function Index()
+{
+  const pickImage = async () => {
+    let result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ImagePicker.MediaTypeOptions.Images,
+      allowsEditing: true,
+      aspect: [4, 3],
+      quality: 1,
+    });
+    if (!result.canceled) {
+      console.log(result.assets[0].uri); // Aqui você pode atualizar o estado para mostrar a imagem selecionada
+    }else {
+      alert("You did not select any image.");
+    }
+
+}
 
 export default function Index() {
+
   return (
     <View style={styles.container}>
       <View style = {styles.imageContainer}>
@@ -34,7 +54,10 @@ export default function Index() {
           ℹ️ Sobre o App
         </Link>
       </View>
-
+      <View style={styles.footerContainer}>
+          <Button theme="primary" label="Choose a photo" />
+          <Button label="Clear Image" />
+      </View>
     </View>
   );  
 }
@@ -94,5 +117,9 @@ const styles = StyleSheet.create({
     paddingVertical: 15,
     borderRadius: 10,
     overflow: 'hidden',
-  }
+  },
+  footerContainer: {
+    flex: 1/3,
+    alignItems: 'center',
+  },
 });
