@@ -1,13 +1,14 @@
 import Button from "@/components/Button";
 import ImageViewer from "@/components/ImageViewer";
+import * as ImagePicker from "expo-image-picker";
 import { Link } from "expo-router";
+import { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
-import * as ImagePicker from 
 
+const PlaceholderImage = require("@/assets/adaptive-icon.png"); // Certifique-se de ter uma imagem de placeholder em assets
 
-const PlaceholderImage = require("@/assets/placeholder.png"); // Certifique-se de ter uma imagem de placeholder em assets
-export default function Index()
-{
+export default function Index() {
+  const [selectedImage, setSelectedImage] = useState<string | undefined>(undefined);
   const pickImage = async () => {
     let result = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ImagePicker.MediaTypeOptions.Images,
@@ -16,19 +17,16 @@ export default function Index()
       quality: 1,
     });
     if (!result.canceled) {
-      console.log(result.assets[0].uri); // Aqui você pode atualizar o estado para mostrar a imagem selecionada
+      setSelectedImage(result.assets[0].uri);
     }else {
       alert("You did not select any image.");
     }
 
-}
-
-export default function Index() {
-
+};
   return (
     <View style={styles.container}>
       <View style = {styles.imageContainer}>
-        <ImageViewer imgSource={PlaceholderImage} />
+        <ImageViewer imgSource={PlaceholderImage} selectedImage = {selectedImage} />
       </View>
       
       {/* Cabeçalho do App */}
@@ -43,20 +41,13 @@ export default function Index() {
         <Link href="/gallery" style={styles.linkButton}>
           🍿 Explorar Catálogo Prime
         </Link>
-
-        {/* Link para o seu To-Do List (ajuste o href se o nome do seu arquivo for diferente) */}
-        <Link href="/toDoList" style={styles.linkButton}>
-          ✅ Lista de Tarefas
-        </Link>
-
-        {/* Link para a página Sobre */}
-        <Link href="/about" style={styles.linkButtonSecondary}>
-          ℹ️ Sobre o App
-        </Link>
       </View>
       <View style={styles.footerContainer}>
-          <Button theme="primary" label="Choose a photo" />
-          <Button label="Clear Image" />
+          {/* Vincule a função pickImage ao evento onPress */}
+          <Button theme="primary" label="Choose a photo" onPress={pickImage} />
+          
+          {/* Vincule uma função para limpar o estado selectedImage */}
+          <Button label="Clear Image" onPress={() => setSelectedImage(undefined)} />
       </View>
     </View>
   );  

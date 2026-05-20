@@ -1,7 +1,7 @@
 import { Link } from "expo-router";
 import React from "react";
 import { FlatList, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import { useTarefas } from "../hooks/useTarefas"; // Confirme se o caminho do seu hook está correto
+import { useTarefas } from "../../hooks/useTarefas"; // Confirme se o caminho do seu hook está correto
 
 export default function ToDoListScreen(){
     const { tarefas, novaTarefa, setNovaTarefa, adicionarTarefa, removerTarefa} = useTarefas();
