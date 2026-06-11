@@ -1,22 +1,20 @@
-import { Image, type ImageSource } from "expo-image";
-import { StyleSheet } from "react-native";
+import { Image, ImageSourcePropType, StyleSheet } from 'react-native';
 
-type Porps = { // Dica: 'Props' está escrito como 'Porps', mas funciona normal!
-    imgSource: ImageSource;
-    selectedImage?: string;
-}
+type Props = {
+  placeholderImageSource: ImageSourcePropType;
+  selectedImage?: string;
+};
 
-export default function ImageViewer({imgSource, selectedImage}: Porps) {
-    const imageSource = selectedImage ? { uri: selectedImage } : imgSource;
-    
-    // ✅ CORREÇÃO: Troque source={imgSource} por source={imageSource}
-    return <Image source={imageSource} style={styles.image} />;
+export default function ImageViewer({ placeholderImageSource, selectedImage }: Props) {
+  const imageSource = selectedImage ? { uri: selectedImage } : placeholderImageSource;
+
+  return <Image source={imageSource} style={styles.image} />;
 }
 
 const styles = StyleSheet.create({
-    image: {
-        width: 320,
-        height: 440,
-        borderRadius: 20,
-    },
+  image: {
+    width: 320,
+    height: 440,
+    borderRadius: 18,
+  },
 });
