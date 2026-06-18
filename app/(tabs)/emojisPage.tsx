@@ -1,6 +1,8 @@
 import * as ImagePicker from 'expo-image-picker';
-import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import * as MediaLibrary from 'expo-media-library';
+import { useRef, useState } from 'react';
+import { Alert, StyleSheet, View } from 'react-native';
+import { captureRef } from 'react-native-view-shot';
 
 import Button from '@/components/Button';
 import CircleButton from '@/components/CircleButton';
@@ -18,6 +20,11 @@ export default function EmojisScreen() {
   const [showAppOptions, setShowAppOptions] = useState(false);
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [pickedEmoji, setPickedEmoji] = useState<any>(null);
+  const imageRef = useRef<View>(null);
+  const [status, requestPermission] = MediaLibrary.usePermissions();
+  if (status === null) {
+    requestPermission();
+  }
 
   const pickImageAsync = async () => {
     let result = await ImagePicker.launchImageLibraryAsync({
@@ -46,14 +53,29 @@ export default function EmojisScreen() {
     setIsModalVisible(false);
   };
 
-  const onSaveImageAsync = async () => {
-    // Lógica para salvar a imagem
+  const onSaveImageAsync = async () => {try {
+      // Captura apenas o que está dentro da View com o imageRef
+      const localUri = await captureRef(imageRef, {
+        height: 440,
+        quality: 1,
+      });
+
+      // Salva na galeria do dispositivo
+      await MediaLibrary.saveToLibraryAsync(localUri);
+      
+      if (localUri) {
+        Alert.alert("Sucesso! 🍿", "Seu pôster foi salvo na galeria do celular!");
+      }
+    } catch (e) {
+      console.log(e);
+      Alert.alert("Ops!", "Não foi possível salvar a imagem.");
+    }
   };
 
   return (
     <View style={styles.container}>
       <View style={styles.imageContainer}>
-        <View collapsable={false}>
+        <View ref= {imageRef}collapsable={false}>
           <ImageViewer 
             placeholderImageSource={PlaceholderImage} 
             selectedImage={selectedImage} 

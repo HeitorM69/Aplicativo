@@ -1,10 +1,20 @@
 import { Link } from "expo-router";
-import React from "react";
+import React, { useState } from "react"; // IMPORTANTE: Precisamos do useState aqui!
 import { FlatList, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import { useTarefas } from "../../hooks/useTarefas"; // Confirme se o caminho do seu hook está correto
+import { useTarefas } from "../../hooks/useTarefas";
 
 export default function ToDoListScreen(){
-    const { tarefas, novaTarefa, setNovaTarefa, adicionarTarefa, removerTarefa} = useTarefas();
+    // 1. Puxamos apenas as funções que o hook realmente tem
+    const { tarefas, adicionarTarefa, removerTarefa } = useTarefas();
+
+    // 2. Criamos a variável que guarda o que o usuário digita AQUI na tela
+    const [novaTarefa, setNovaTarefa] = useState('');
+
+    // 3. A FUNÇÃO PONTE: Pega o texto e manda pro hook do jeito certo
+    const lidarComAdicionar = () => {
+        adicionarTarefa(novaTarefa); // Manda o texto que foi digitado
+        setNovaTarefa(''); // Limpa o input logo em seguida
+    };
 
     return(
         <View style={styles.container}>
@@ -14,12 +24,13 @@ export default function ToDoListScreen(){
                 <TextInput 
                     style={styles.input} 
                     placeholder="O que você precisa assistir/fazer?" 
-                    placeholderTextColor="#999" // Cor do texto de fundo
+                    placeholderTextColor="#999" 
                     value={novaTarefa} 
                     onChangeText={setNovaTarefa}
                 />
-                {/* Trocamos o <Button> padrão por um TouchableOpacity para ficar mais bonito e combinando com o tema */}
-                <TouchableOpacity style={styles.botaoAdicionar} onPress={adicionarTarefa}>
+                
+                {/* 4. MUDANÇA AQUI: Chamamos a função ponte no onPress */}
+                <TouchableOpacity style={styles.botaoAdicionar} onPress={lidarComAdicionar}>
                     <Text style={styles.textoBotaoAdicionar}>+</Text>
                 </TouchableOpacity>
             </View>
@@ -27,7 +38,6 @@ export default function ToDoListScreen(){
             <FlatList 
                 data={tarefas} 
                 keyExtractor={(item) => item.id} 
-                // Mensagem para quando não tiver nenhuma tarefa
                 ListEmptyComponent={
                     <Text style={styles.textoVazio}>Você não tem nenhuma tarefa pendente.</Text>
                 }
@@ -41,13 +51,14 @@ export default function ToDoListScreen(){
                 )}
             />
 
-            {/* Link para voltar ao menu inicial */}
             <Link href="/" style={styles.buttonVoltar}>
                Voltar para o Início
             </Link>
         </View>
     );
 }
+
+// ... seus styles continuam exatamente iguais aqui embaixo ...
 
 const styles = StyleSheet.create({
   container: { 

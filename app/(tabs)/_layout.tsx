@@ -1,4 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { Tabs } from "expo-router";
 
 export default function TabLayout() {
@@ -62,6 +63,16 @@ export default function TabLayout() {
           ),
         }}
       />
-    </Tabs>
+      <Tabs.Screen
+        name="oqueAssistir"
+        options={{
+          title: 'Roleta Prime',
+          tabBarIcon: ({ color }) => <MaterialIcons name="casino" size={24} color={color} />,
+        }}
+      />
+
+      </Tabs>
+
+    
   );
 }
